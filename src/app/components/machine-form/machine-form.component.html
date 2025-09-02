@@ -1,0 +1,117 @@
+<div class="machine-form-container">
+  <div class="entry-container">
+    <mat-card class="entry-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="header-icon">directions_car</mat-icon>
+          {{ isEditMode ? 'Editar Máquina' : 'Agregar Máquina' }}
+        </mat-card-title>
+        <!-- <mat-card-subtitle>
+        Complete la información del vehículo para registrar su ingreso
+      </mat-card-subtitle> -->
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="vehicleForm" (ngSubmit)="onSubmit()" class="entry-form">
+
+          <div class="form-row">
+
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Nombre</mat-label>
+              <input matInput formControlName="name">
+              <mat-error *ngIf="vehicleForm.get('name')?.invalid">
+                {{ getErrorMessage('name') }}
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Tipo</mat-label>
+              <input matInput formControlName="type">
+              <mat-error *ngIf="vehicleForm.get('type')?.invalid">
+                {{ getErrorMessage('type') }}
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Estado</mat-label>
+              <input matInput formControlName="status">
+              <mat-error *ngIf="vehicleForm.get('status')?.invalid">
+                {{ getErrorMessage('status') }}
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Modelo</mat-label>
+              <input matInput formControlName="model">
+              <mat-error *ngIf="vehicleForm.get('model')?.invalid">
+                {{ getErrorMessage('model') }}
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Serie</mat-label>
+              <input matInput formControlName="serialNumber">
+              <mat-error *ngIf="vehicleForm.get('serialNumber')?.invalid">
+                {{ getErrorMessage('serialNumber') }}
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Cliente</mat-label>
+              <input matInput formControlName="client">
+              <mat-error *ngIf="vehicleForm.get('client')?.invalid">
+                {{ getErrorMessage('client') }}
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Ubicación</mat-label>
+              <input matInput formControlName="location">
+              <mat-error *ngIf="vehicleForm.get('location')?.invalid">
+                {{ getErrorMessage('location') }}
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Último mantenimiento</mat-label>
+              <input matInput type="date" formControlName="lastMaintenance" placeholder="Selecciona fecha">
+
+              <mat-error *ngIf="vehicleForm.get('lastMaintenance')?.invalid">
+                {{ getErrorMessage('lastMaintenance') }}
+              </mat-error>
+            </mat-form-field>
+
+
+
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Horas de Operación</mat-label>
+              <input matInput formControlName="operatingHours">
+              <mat-error *ngIf="vehicleForm.get('operatingHours')?.invalid">
+                {{ getErrorMessage('operatingHours') }}
+              </mat-error>
+            </mat-form-field>
+
+          </div>
+
+          <mat-form-field appearance="outline" class="form-field full-width">
+            <mat-label>Descripción</mat-label>
+            <textarea matInput formControlName="description" placeholder="Descripción de la maquina"
+              rows="3"></textarea>
+          </mat-form-field>
+
+          <div class="form-actions">
+            <button mat-button type="button" class="cancel-button" (click)="onCancel()">
+              <mat-icon>cancel</mat-icon>
+              Cancelar
+            </button>
+            <button mat-raised-button type="submit" [disabled]="vehicleForm.invalid" class="submit-button">
+              <mat-icon>check</mat-icon>
+              {{ isEditMode ? 'Actualizar Máquina' : 'Agregar Máquina' }}
+            </button>
+          </div>
+
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

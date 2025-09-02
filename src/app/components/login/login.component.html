@@ -1,0 +1,72 @@
+<div class="login-container">
+  <!-- Columna izquierda - Imagen -->
+  <div class="login-image">
+    <div class="image-overlay">
+      <div class="brand-content">
+        <h1 class="brand-title">Sistema de Maquinaria Pesada</h1>
+        <p class="brand-subtitle">Bienvenido a tu App</p>
+        <div class="brand-features">
+          <div class="feature">
+            <mat-icon>security</mat-icon>
+            <span>Efectividad garantizada</span>
+          </div>
+          <div class="feature">
+            <mat-icon>speed</mat-icon>
+            <span>Gestión rápida</span>
+          </div>
+          <div class="feature">
+            <mat-icon>analytics</mat-icon>
+            <span>Reportes en tiempo real</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Columna derecha - Formulario -->
+  <div class="login-form">
+    <div class="form-container">
+      <div class="form-header">
+        <h2>Iniciar Sesión</h2>
+        <p>Ingresa tus credenciales para acceder al sistema</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form-content">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Usuario</mat-label>
+          <input matInput formControlName="username" placeholder="Ingresa tu usuario">
+          <mat-icon matSuffix>person</mat-icon>
+          <mat-error *ngIf="loginForm.get('username')?.hasError('required')">
+            El usuario es requerido
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Contraseña</mat-label>
+          <input matInput type="password" formControlName="password" placeholder="Ingresa tu contraseña">
+          <mat-icon matSuffix>lock</mat-icon>
+          <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+            La contraseña es requerida
+          </mat-error>
+        </mat-form-field>
+
+        <div class="form-options">
+          <mat-checkbox formControlName="rememberMe" class="remember-me">
+            Recordar sesión
+          </mat-checkbox>
+          <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button mat-raised-button color="primary" type="submit" class="login-button" [disabled]="loginForm.invalid || isLoading">
+          <mat-spinner diameter="18" *ngIf="isLoading"></mat-spinner>
+          <span *ngIf="!isLoading">Iniciar Sesión</span>
+        </button>
+
+        <div class="demo-credentials" *ngIf="showDemoCredentials">
+          <p class="demo-title">Credenciales de demostración:</p>
+          <p class="demo-text">Usuario: admin | Contraseña: admin123</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

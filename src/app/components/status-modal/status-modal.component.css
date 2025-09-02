@@ -1,0 +1,32 @@
+.modal-wrapper {
+  padding: 24px;          
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 450px;            
+  box-sizing: border-box;
+  border-radius: 8px;       
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.observations {
+  margin-top: 10px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}

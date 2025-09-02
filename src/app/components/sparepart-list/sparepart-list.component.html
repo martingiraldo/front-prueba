@@ -1,0 +1,60 @@
+<div class="machines-container">
+  <div class="wizard-header">
+    <h1 style="color: #E1B002;">Listado de Repuestos</h1>
+    <!-- <p>Programa un nuevo mantenimiento paso a paso</p> -->
+  </div>
+  <!-- Filtro de búsqueda -->
+  <div class="search-filter-container">
+
+    <table mat-table [dataSource]="sparepart" class="mat-elevation-z8 demo-table">
+
+      <ng-container matColumnDef="demo-position">
+        <th mat-header-cell *matHeaderCellDef> No. </th>
+        <td mat-cell *matCellDef="let element"> {{element.position}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="demo-name">
+        <th mat-header-cell *matHeaderCellDef> Nombre </th>
+        <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="demo-partnumber">
+        <th mat-header-cell *matHeaderCellDef> Número de Pieza </th>
+        <td mat-cell *matCellDef="let element"> {{element.partNumber}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="demo-quantity">
+        <th mat-header-cell *matHeaderCellDef> Cantidad </th>
+        <td mat-cell *matCellDef="let element"> {{element.quantity}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="demo-unitcost">
+        <th mat-header-cell *matHeaderCellDef> Costo Unitario </th>
+        <td mat-cell *matCellDef="let element"> ${{element.unitCost}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="demo-supplier">
+        <th mat-header-cell *matHeaderCellDef> Proveedor </th>
+        <td mat-cell *matCellDef="let element"> {{element.supplier}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="demo-options">
+        <th mat-header-cell *matHeaderCellDef> Opciones </th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-raised-button class="buttons-actions" (click)="onEdit(element._id)">
+            <mat-icon>edit</mat-icon>
+            Editar
+          </button>
+          <button mat-raised-button class="buttons-actions" (click)="onDelete(element._id)">
+            <mat-icon>delete_forever</mat-icon>
+            Eliminar
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+
+</div>

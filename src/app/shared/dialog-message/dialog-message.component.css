@@ -1,0 +1,24 @@
+.dialog-container {
+    padding: 16px;
+    text-align: center;
+}
+
+mat-dialog-content {
+    font-size: 16px;
+    margin: 12px 0;
+}
+
+button {
+    border-radius: 8px;
+}
+
+.dialog-icon {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+    color: #E1B002;
+}
+.button-acept{
+    background-color: #E1B002;
+    color:white;
+}

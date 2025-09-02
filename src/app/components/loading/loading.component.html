@@ -1,0 +1,90 @@
+<div class="loading-overlay" *ngIf="isVisible && currentConfig.overlay">
+  <div class="loading-container" [ngClass]="getSizeClass()">
+    
+    <!-- Spinner tipo -->
+    <div class="loading-spinner" *ngIf="currentConfig.type === 'spinner'">
+      <mat-spinner 
+        [diameter]="getSpinnerDiameter()"
+        color="primary">
+      </mat-spinner>
+    </div>
+
+    <!-- Dots tipo -->
+    <div class="loading-dots" *ngIf="currentConfig.type === 'dots'">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <!-- Pulse tipo -->
+    <div class="loading-pulse" *ngIf="currentConfig.type === 'pulse'">
+      <div class="pulse-circle"></div>
+    </div>
+
+    <!-- Bars tipo -->
+    <div class="loading-bars" *ngIf="currentConfig.type === 'bars'">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+
+    <!-- Mensaje -->
+    <div class="loading-message" *ngIf="currentConfig.message">
+      {{ currentConfig.message }}
+    </div>
+
+    <!-- Botón de cancelar -->
+    <div class="loading-actions" *ngIf="currentConfig.showCancel">
+      <button 
+        mat-button 
+        color="warn" 
+        class="cancel-button"
+        (click)="onCancel()">
+        <mat-icon>close</mat-icon>
+        {{ currentConfig.cancelText }}
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Loading sin overlay (para usar dentro de componentes) -->
+<div class="loading-inline" *ngIf="isVisible && !currentConfig.overlay" [ngClass]="getSizeClass()">
+  
+  <!-- Spinner tipo -->
+  <div class="loading-spinner" *ngIf="currentConfig.type === 'spinner'">
+    <mat-spinner 
+      [diameter]="getSpinnerDiameter()"
+      color="primary">
+    </mat-spinner>
+  </div>
+
+  <!-- Dots tipo -->
+  <div class="loading-dots" *ngIf="currentConfig.type === 'dots'">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <!-- Pulse tipo -->
+  <div class="loading-pulse" *ngIf="currentConfig.type === 'pulse'">
+    <div class="pulse-circle"></div>
+  </div>
+
+  <!-- Bars tipo -->
+  <div class="loading-bars" *ngIf="currentConfig.type === 'bars'">
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+  </div>
+
+  <!-- Mensaje -->
+  <div class="loading-message" *ngIf="currentConfig.message">
+    {{ currentConfig.message }}
+  </div>
+
+</div>

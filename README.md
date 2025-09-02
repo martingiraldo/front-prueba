@@ -1,59 +1,138 @@
-# Parqueadero
+# Sistema de Parqueadero
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.11.
+Sistema de gestión de parqueadero desarrollado con Angular 19 y Material Design. Permite el control de ingresos y salidas de vehículos, seguimiento de ocupación y generación de reportes.
 
-## Development server
+## 🚗 Características
 
-To start a local development server, run:
+- **Dashboard Interactivo**: Panel de control con estadísticas en tiempo real
+- **Registro de Vehículos**: Formulario para registrar ingresos con validación
+- **Control de Ocupación**: Seguimiento de espacios disponibles por tipo de vehículo
+- **Actividad Reciente**: Historial de movimientos de vehículos
+- **Interfaz Responsiva**: Diseño adaptativo para diferentes dispositivos
+- **Material Design**: Interfaz moderna y intuitiva
 
+## 🛠️ Tecnologías Utilizadas
+
+- **Angular 19**: Framework principal
+- **Angular Material**: Componentes de UI
+- **TypeScript**: Lenguaje de programación
+- **CSS Grid & Flexbox**: Layout responsivo
+- **Reactive Forms**: Formularios reactivos con validación
+
+## 📦 Instalación
+
+1. **Clonar el repositorio**:
+```bash
+git clone <url-del-repositorio>
+cd parqueadero
+```
+
+2. **Instalar dependencias**:
+```bash
+npm install
+```
+
+3. **Ejecutar el servidor de desarrollo**:
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+4. **Abrir en el navegador**:
+```
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🚀 Uso
 
-```bash
-ng generate --help
+### Dashboard Principal
+- Visualiza estadísticas de ocupación
+- Revisa actividad reciente de vehículos
+- Accede a funciones rápidas
+
+### Registrar Ingreso
+1. Haz clic en "Registrar Ingreso" en el dashboard
+2. Completa el formulario con:
+   - Placa del vehículo (formato: ABC123)
+   - Tipo de vehículo (Carro, Moto, Camión)
+   - Datos del propietario
+   - Teléfono de contacto
+   - Observaciones (opcional)
+3. Haz clic en "Registrar Ingreso"
+
+## 📱 Funcionalidades
+
+### Estadísticas en Tiempo Real
+- Espacios ocupados vs. totales
+- Ingresos del día
+- Ganancia diaria
+- Vehículos que han salido
+
+### Control de Ocupación
+- Seguimiento por tipo de vehículo
+- Barras de progreso visuales
+- Porcentaje de ocupación general
+
+### Actividad Reciente
+- Lista de últimos movimientos
+- Información de placa y tipo
+- Estado de ingreso/salida
+- Hora del movimiento
+
+## 🎨 Estructura del Proyecto
+
+```
+src/app/
+├── components/
+│   ├── dashboard/           # Panel principal
+│   └── vehicle-entry/       # Formulario de registro
+├── app-routing.module.ts    # Configuración de rutas
+├── material.module.ts       # Módulos de Material Design
+└── app.component.*          # Componente raíz
 ```
 
-## Building
+## 🔧 Desarrollo
 
-To build the project run:
-
+### Generar un nuevo componente:
 ```bash
-ng build
+ng generate component components/nombre-componente
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
+### Ejecutar pruebas:
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
+### Construir para producción:
 ```bash
-ng e2e
+ng build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## 📋 Próximas Funcionalidades
 
-## Additional Resources
+- [ ] Registro de salida de vehículos
+- [ ] Cálculo automático de tarifas
+- [ ] Generación de reportes PDF
+- [ ] Configuración de tarifas
+- [ ] Historial completo de movimientos
+- [ ] Autenticación de usuarios
+- [ ] Base de datos persistente
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 🤝 Contribuir
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
+
+## 📞 Soporte
+
+Para soporte técnico o preguntas sobre el proyecto, contacta al equipo de desarrollo.
+
+---
+
+**Desarrollado con ❤️ usando Angular 19**

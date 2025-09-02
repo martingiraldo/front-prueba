@@ -1,0 +1,363 @@
+<div class="wizard-container">
+  <!-- Header del Wizard -->
+  <div class="wizard-header">
+    <h1>Wizard de Mantenimiento</h1>
+    <p>Programa un nuevo mantenimiento paso a paso</p>
+  </div>
+
+  <!-- Stepper del Wizard -->
+  <mat-stepper #stepper [selectedIndex]="currentStep" [linear]="true" class="wizard-stepper">
+
+    <!-- PASO 1: DATOS DEL MANTENIMIENTO -->
+    <mat-step [stepControl]="maintenanceForm" label="Datos del Mantenimiento">
+      <div class="step-content">
+        <div class="step-header">
+          <mat-icon class="step-icon">build</mat-icon>
+          <h2>Información del Mantenimiento</h2>
+          <p>Completa los datos básicos del mantenimiento a realizar</p>
+        </div>
+
+        <form [formGroup]="maintenanceForm" class="maintenance-form">
+          <div class="form-grid">
+            <!-- Selección de máquina -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Máquina</mat-label>
+              <mat-select formControlName="machineId" required>
+                <mat-option *ngFor="let machine of machines" [value]="machine._id">
+                  {{ machine.name }}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="maintenanceForm.get('machineId')?.hasError('required')">
+                La máquina es requerida
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Ubicación (automática) -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Ubicación</mat-label>
+              <input matInput [value]="getSelectedMachineLocation()" readonly>
+              <mat-icon matSuffix>location_on</mat-icon>
+            </mat-form-field>
+
+            <!-- Tipo de tarea -->
+            <mat-form-field appearance="outline">
+              <mat-label>Tipo de Mantenimiento</mat-label>
+              <mat-select formControlName="taskType" required>
+                <mat-option value="preventive">Preventivo</mat-option>
+                <mat-option value="corrective">Correctivo</mat-option>
+                <mat-option value="emergency">Emergencia</mat-option>
+              </mat-select>
+              <mat-error *ngIf="maintenanceForm.get('taskType')?.hasError('required')">
+                El tipo es requerido
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Prioridad -->
+            <mat-form-field appearance="outline">
+              <mat-label>Prioridad</mat-label>
+              <mat-select formControlName="priority" required>
+                <mat-option value="low">Baja</mat-option>
+                <mat-option value="medium">Media</mat-option>
+                <mat-option value="high">Alta</mat-option>
+                <mat-option value="critical">Crítica</mat-option>
+              </mat-select>
+              <mat-error *ngIf="maintenanceForm.get('priority')?.hasError('required')">
+                La prioridad es requerida
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Fecha programada -->
+            <mat-form-field appearance="outline">
+              <mat-label>Fecha Programada</mat-label>
+              <input matInput [matDatepicker]="picker" formControlName="scheduledDate" required>
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+              <mat-error *ngIf="maintenanceForm.get('scheduledDate')?.hasError('required')">
+                La fecha es requerida
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Duración estimada -->
+            <mat-form-field appearance="outline">
+              <mat-label>Duración Estimada (horas)</mat-label>
+              <input matInput type="number" formControlName="estimatedDuration" min="1" max="24" required>
+              <mat-icon matSuffix>schedule</mat-icon>
+              <mat-error *ngIf="maintenanceForm.get('estimatedDuration')?.hasError('required')">
+                La duración es requerida
+              </mat-error>
+              <mat-error *ngIf="maintenanceForm.get('estimatedDuration')?.hasError('min')">
+                Mínimo 1 hora
+              </mat-error>
+              <mat-error *ngIf="maintenanceForm.get('estimatedDuration')?.hasError('max')">
+                Máximo 24 horas
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Técnico -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Técnico Responsable</mat-label>
+              <mat-select formControlName="technician" required>
+                <mat-option *ngFor="let tech of technicians" [value]="tech">
+                  {{ tech.name }}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="maintenanceForm.get('technician')?.hasError('required')">
+                El técnico es requerido
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Descripción -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Descripción del Mantenimiento</mat-label>
+              <textarea matInput formControlName="description" rows="3"
+                placeholder="Describe detalladamente el mantenimiento a realizar..." required></textarea>
+              <mat-error *ngIf="maintenanceForm.get('description')?.hasError('required')">
+                La descripción es requerida
+              </mat-error>
+              <mat-error *ngIf="maintenanceForm.get('description')?.hasError('minlength')">
+                Mínimo 10 caracteres
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Notas adicionales -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Notas Adicionales</mat-label>
+              <textarea matInput formControlName="notes" rows="2"
+                placeholder="Información adicional, consideraciones especiales..."></textarea>
+            </mat-form-field>
+          </div>
+        </form>
+
+        <div class="step-actions">
+          <button mat-raised-button color="primary" (click)="nextStep()" [disabled]="!maintenanceForm.valid">
+            Siguiente
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-step>
+
+    <!-- PASO 2: SELECCIÓN DE REPUESTOS -->
+    <mat-step [stepControl]="sparePartsForm" label="Repuestos">
+      <div class="step-content">
+        <div class="step-header">
+          <mat-icon class="step-icon">inventory</mat-icon>
+          <h2>Selección de Repuestos</h2>
+          <p>Selecciona los repuestos necesarios para el mantenimiento</p>
+        </div>
+
+        <div class="spare-parts-section">
+          <!-- Repuestos disponibles -->
+          <div class="available-parts">
+            <h3>Repuestos Disponibles</h3>
+            <div class="parts-grid">
+              <mat-card *ngFor="let part of availableSpareParts" class="part-card">
+                <mat-card-header>
+                  <mat-card-title>{{ part.name }}</mat-card-title>
+                  <mat-card-subtitle>{{ part.partNumber }}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                  <div class="part-details">
+                    <p><strong>Proveedor:</strong> {{ part.supplier }}</p>
+                    <p><strong>Stock:</strong> {{ part.quantity }} unidades</p>
+                    <p><strong>Precio:</strong> {{ formatCurrency(part.unitCost) }}</p>
+                  </div>
+                </mat-card-content>
+                <mat-card-actions>
+                  <button mat-raised-button color="primary" (click)="addSparePart(part)">
+                    <mat-icon>add</mat-icon>
+                    Agregar
+                  </button>
+                </mat-card-actions>
+              </mat-card>
+            </div>
+          </div>
+
+          <!-- Repuestos seleccionados -->
+          <div class="selected-parts">
+            <h3>Repuestos Seleccionados</h3>
+            <div class="selected-parts-list" *ngIf="selectedPartsArray.length > 0; else noPartsSelected">
+              <mat-card *ngFor="let partControl of selectedPartsArray.controls; let i = index"
+                class="selected-part-card">
+                <mat-card-content>
+                  <div class="selected-part-info">
+                    <div class="part-header">
+                      <h4>{{ partControl.value.name }}</h4>
+                      <span class="part-number">{{ partControl.value.partNumber }}</span>
+                    </div>
+                    <div class="part-details">
+                      <p><strong>Proveedor:</strong> {{ partControl.value.supplier }}</p>
+                      <p><strong>Precio unitario:</strong> {{ formatCurrency(partControl.value.unitCost) }}</p>
+                    </div>
+                    <div class="quantity-controls">
+                      <label>Cantidad:</label>
+                      <mat-form-field appearance="outline" class="quantity-field">
+                        <input matInput type="number" [(ngModel)]="partControl.value.quantity" min="1"
+                          [max]="partControl.value.maxAvailable">
+                      </mat-form-field>
+                      <span class="total-cost">
+                        Total: {{ formatCurrency(getPartTotalCost(partControl.value)) }}
+                      </span>
+                    </div>
+                  </div>
+                </mat-card-content>
+                <mat-card-actions>
+                  <button mat-icon-button color="warn" (click)="removeSparePart(i)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </mat-card-actions>
+              </mat-card>
+            </div>
+
+            <ng-template #noPartsSelected>
+              <div class="no-parts-message">
+                <mat-icon>inventory_2</mat-icon>
+                <p>No has seleccionado ningún repuesto</p>
+                <p class="hint">Selecciona repuestos de la lista de arriba si son necesarios para el mantenimiento</p>
+              </div>
+            </ng-template>
+
+            <!-- Resumen de costos -->
+            <div class="cost-summary" *ngIf="selectedPartsArray.length > 0">
+              <mat-card>
+                <mat-card-content>
+                  <div class="cost-summary-content">
+                    <h4>Resumen de Costos</h4>
+                    <div class="cost-breakdown">
+                      <span>Total Repuestos:</span>
+                      <span class="total-amount">{{ formatCurrency(getTotalSparePartsCost()) }}</span>
+                    </div>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button mat-raised-button (click)="previousStep()">
+            <mat-icon>arrow_back</mat-icon>
+            Anterior
+          </button>
+          <button mat-raised-button (click)="nextStep()">
+            Siguiente
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-step>
+
+    <!-- PASO 3: CONFIRMACIÓN -->
+    <mat-step label="Confirmar">
+      <div class="step-content">
+        <div class="step-header">
+          <mat-icon class="step-icon">check_circle</mat-icon>
+          <h2>Confirmar Mantenimiento</h2>
+          <p>Revisa y confirma todos los datos antes de programar</p>
+        </div>
+
+        <div class="confirmation-section" *ngIf="wizardData">
+          <!-- Resumen del mantenimiento -->
+          <mat-card class="confirmation-card">
+            <mat-card-header>
+              <mat-card-title>Datos del Mantenimiento</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="confirmation-grid">
+                <div class="confirmation-item">
+                  <span class="label">Máquina:</span>
+                  <span class="value">{{ wizardData.maintenanceData.machineName }}</span>
+                </div>
+                <div class="confirmation-item">
+                  <span class="label">Ubicación:</span>
+                  <span class="value">{{ wizardData.maintenanceData.location }}</span>
+                </div>
+                <div class="confirmation-item">
+                  <span class="label">Tipo:</span>
+                  <span class="value">{{ getTaskTypeText(wizardData.maintenanceData.taskType) }}</span>
+                </div>
+                <div class="confirmation-item">
+                  <span class="label">Prioridad:</span>
+                  <span class="value priority-badge"
+                    [style.background-color]="getPriorityColor(wizardData.maintenanceData.priority)">
+                    {{ getPriorityText(wizardData.maintenanceData.priority) }}
+                  </span>
+                </div>
+                <div class="confirmation-item">
+                  <span class="label">Fecha:</span>
+                  <span class="value">{{ wizardData.maintenanceData.scheduledDate | date:'dd/MM/yyyy' }}</span>
+                </div>
+                <div class="confirmation-item">
+                  <span class="label">Duración:</span>
+                  <span class="value">{{ wizardData.maintenanceData.estimatedDuration }} horas</span>
+                </div>
+                <div class="confirmation-item">
+                  <span class="label">Técnico:</span>
+                  <span class="value">{{ wizardData.maintenanceData.technician.name }}</span>
+                </div>
+                <div class="confirmation-item full-width">
+                  <span class="label">Descripción:</span>
+                  <span class="value">{{ wizardData.maintenanceData.description }}</span>
+                </div>
+                <div class="confirmation-item full-width" *ngIf="wizardData.maintenanceData.notes">
+                  <span class="label">Notas:</span>
+                  <span class="value">{{ wizardData.maintenanceData.notes }}</span>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Resumen de repuestos -->
+          <mat-card class="confirmation-card" *ngIf="wizardData.spareParts.length > 0">
+            <mat-card-header>
+              <mat-card-title>Repuestos Seleccionados</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="spare-parts-summary">
+                <div *ngFor="let part of wizardData.spareParts" class="part-summary-item">
+                  <div class="part-info">
+                    <span class="part-name">{{ part.name }}</span>
+                    <span class="part-number">{{ part.partNumber }}</span>
+                  </div>
+                  <div class="part-quantity">
+                    <span>{{ part.quantity }} x {{ formatCurrency(part.unitCost) }}</span>
+                  </div>
+                  <div class="part-total">
+                    <span>{{ formatCurrency(part.quantity * part.unitCost) }}</span>
+                  </div>
+                </div>
+                <div class="total-line">
+                  <span class="total-label">Total Repuestos:</span>
+                  <span class="total-amount">{{ formatCurrency(wizardData.totalCost) }}</span>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Mensaje si no hay repuestos -->
+          <mat-card class="confirmation-card" *ngIf="wizardData.spareParts.length === 0">
+            <mat-card-content>
+              <div class="no-parts-confirmation">
+                <mat-icon>info</mat-icon>
+                <p>No se han seleccionado repuestos para este mantenimiento</p>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <div class="step-actions">
+          <button mat-raised-button (click)="previousStep()">
+            <mat-icon>arrow_back</mat-icon>
+            Anterior
+          </button>
+          <button mat-raised-button (click)="completeMaintenance()"
+            [ngStyle]="{'background-color': 'white', 'color': '#E1B002'}">
+            <mat-icon>check</mat-icon>
+            Confirmar y Programar
+          </button>
+
+        </div>
+      </div>
+    </mat-step>
+  </mat-stepper>
+</div>

@@ -1,0 +1,86 @@
+<h2 class="modal-title">{{ data.maintenanceData.machineName }}</h2>
+
+<div class="modal-content">
+  <!-- Información de mantenimiento -->
+  <h3 style="text-align: center;">Información</h3>
+  <table class="info-table">
+    <tr>
+      <td><strong>Tarea:</strong></td>
+      <td>{{ data.maintenanceData.taskType }}</td>
+    </tr>
+    <tr>
+      <td><strong>Descripción:</strong></td>
+      <td>{{ data.maintenanceData.description }}</td>
+    </tr>
+    <tr>
+      <td><strong>Fecha:</strong></td>
+      <td>{{ data.maintenanceData.scheduledDate | date:'short' }}</td>
+    </tr>
+    <tr>
+      <td><strong>Duración:</strong></td>
+      <td>{{ data.maintenanceData.estimatedDuration }} horas</td>
+    </tr>
+    <tr>
+      <td><strong>Prioridad:</strong></td>
+      <td>{{ data.maintenanceData.priority }}</td>
+    </tr>
+    <tr>
+      <td><strong>Técnico:</strong></td>
+      <td>{{ data.maintenanceData.technician.name }}</td>
+    </tr>
+    <tr>
+      <td><strong>Ubicación:</strong></td>
+      <td>{{ data.maintenanceData.location }}</td>
+    </tr>
+    <tr>
+      <td><strong>Notas:</strong></td>
+      <td>{{ data.maintenanceData.notes || '-' }}</td>
+    </tr>
+  </table>
+
+  <!-- Status -->
+  <h3 style="text-align: center;">Estado</h3>
+  <table class="info-table">
+    <tr>
+      <td><strong>Horas trabajadas:</strong></td>
+      <td>{{ data.status.workedHours }}</td>
+    </tr>
+    <tr>
+      <td><strong>Estado:</strong></td>
+      <td>{{ data.status.state }}</td>
+    </tr>
+    <tr>
+      <td><strong>Observaciones:</strong></td>
+      <td>{{ data.status.observations }}</td>
+    </tr>
+  </table>
+
+  <!-- Repuestos -->
+  <h3 style="text-align: center;">Repuestos</h3>
+  <table class="info-table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Número</th>
+        <th>Cantidad</th>
+        <th>Costo unitario</th>
+        <th>Proveedor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let part of data.spareParts">
+        <td>{{ part.name }}</td>
+        <td>{{ part.partNumber }}</td>
+        <td>{{ part.quantity }}</td>
+        <td>{{ part.unitCost | currency }}</td>
+        <td>{{ part.supplier }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="total-cost"><strong>Costo total:</strong> {{ data.totalCost | currency }}</p>
+</div>
+
+<div class="modal-actions">
+  <button mat-button (click)="close()">Cerrar</button>
+</div>

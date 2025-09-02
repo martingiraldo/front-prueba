@@ -1,0 +1,202 @@
+<div class="machines-container">
+  <div class="wizard-header">
+    <h1>Listado de Maquinas</h1>
+    <p>Programa un nuevo mantenimiento paso a paso</p>
+  </div>
+  <!-- Filtro de búsqueda -->
+  <div class="search-filter-container">
+    <div class="search-section">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Buscar máquinas</mat-label>
+        <input matInput [(ngModel)]="searchTerm" (input)="onSearchChange()"
+          placeholder="Buscar por nombre, tipo, ubicación...">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="filter-section">
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Estado</mat-label>
+        <mat-select [(ngModel)]="statusFilter" (selectionChange)="onFilterChange()">
+          <mat-option value="">Todos los estados</mat-option>
+          <mat-option value="active">Activa</mat-option>
+          <mat-option value="inactive">Inactiva</mat-option>
+          <mat-option value="maintenance">En mantenimiento</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Criticidad</mat-label>
+        <mat-select [(ngModel)]="criticalityFilter" (selectionChange)="onFilterChange()">
+          <mat-option value="">Todas las criticidades</mat-option>
+          <mat-option value="low">Baja</mat-option>
+          <mat-option value="medium">Media</mat-option>
+          <mat-option value="high">Alta</mat-option>
+          <mat-option value="critical">Crítica</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Ubicación</mat-label>
+        <mat-select [(ngModel)]="locationFilter" (selectionChange)="onFilterChange()">
+          <mat-option value="">Todas las ubicaciones</mat-option>
+          <mat-option *ngFor="let location of availableLocations" [value]="location">
+            {{ location }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-raised-button (click)="clearFilters()" class="clear-filters-btn">
+        <mat-icon>clear_all</mat-icon>
+        Limpiar Filtros
+      </button>
+    </div>
+
+    <div class="search-results-info" *ngIf="searchTerm || statusFilter || criticalityFilter || locationFilter">
+      <p>
+        <mat-icon>filter_list</mat-icon>
+        Filtros aplicados: {{ getActiveFiltersCount() }}
+        | Resultados: {{ filteredMachines.length }} máquinas
+      </p>
+    </div>
+  </div>
+
+  <!-- Grid de máquinas -->
+  <div class="machines-grid">
+    <mat-card *ngFor="let machine of displayedMachines" class="machine-card">
+      <mat-card-header>
+        <mat-card-title>{{ machine.name }}</mat-card-title>
+        <mat-card-subtitle>{{ machine.type }}</mat-card-subtitle>
+        <div class="status-badge" [style.background-color]="getStatusColor(machine.status)">
+          {{ getStatusText(machine.status) }}
+        </div>
+        <!-- <div class="criticality-badge" [style.background-color]="getCriticalityColor(machine.criticality)">
+          {{ getCriticalityText(machine.criticality) }}
+        </div> -->
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="machine-info">
+          <div class="info-row">
+            <mat-icon class="info-icon">model_training</mat-icon>
+            <span class="info-text">Modelo:
+              <span class="info-text">
+                {{ machine.model }}
+              </span>
+            </span>
+          </div>
+          <div class="info-row">
+            <mat-icon class="info-icon">pin</mat-icon>
+            <span class="info-text">Serie:
+              <span class="info-text">
+                {{ machine.serialNumber }}
+              </span>
+            </span>
+          </div>
+          <div class="info-row">
+            <mat-icon class="info-icon">lan</mat-icon>
+            <span class="info-text">Cliente:
+              <span class="info-text">
+                {{ machine.client }}
+              </span>
+            </span>
+          </div>
+          <div class="info-row">
+            <mat-icon class="info-icon">location_on</mat-icon>
+            <span class="info-text">Ubicación:
+              <span class="info-text">
+                {{ machine.location }}
+              </span>
+            </span>
+          </div>
+
+          <div class="info-row">
+            <mat-icon class="info-icon">schedule</mat-icon>
+            <span class="info-text">Último mantenimiento: {{ machine.lastMaintenance | date:'dd/MM/yyyy' }}</span>
+          </div>
+
+          <div class="info-row" *ngIf="machine.nextMaintenance">
+            <mat-icon class="info-icon">event</mat-icon>
+            <span class="info-text">Próximo mantenimiento:
+              <span class="info-text"
+                [class]="getMaintenanceAlertClass(getDaysUntilMaintenance(machine.nextMaintenance))">
+                {{ machine.nextMaintenance | date:'dd/MM/yyyy' }}
+                <span class="days-until" *ngIf="getDaysUntilMaintenance(machine.nextMaintenance) > 0">
+                  (en {{ getDaysUntilMaintenance(machine.nextMaintenance) }} días)
+                </span>
+                <span class="days-until overdue" *ngIf="getDaysUntilMaintenance(machine.nextMaintenance) <= 0">
+                  (VENCIDO)
+                </span>
+              </span>
+            </span>
+          </div>
+
+          <!-- <div class="info-row">
+            <mat-icon class="info-icon">speed</mat-icon>
+            <span class="info-text">Eficiencia:
+              <span class="efficiency-value" [style.color]="getEfficiencyColor(machine.efficiency)">
+                {{ machine.efficiency }}%
+              </span>
+            </span>
+          </div> -->
+
+          <div class="info-row">
+            <mat-icon class="info-icon">timer</mat-icon>
+            <span class="info-text">Horas operativas: {{ machine.operatingHours }}h</span>
+          </div>
+
+          <div class="description">
+            <p>{{ machine.description }}</p>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <!-- <button mat-raised-button class="buttons-actions">
+          <mat-icon>visibility</mat-icon>
+          Ver Detalles
+        </button> -->
+        <button mat-raised-button class="buttons-actions" (click)="onEdit(machine._id)">
+          <mat-icon>edit</mat-icon>
+          Editar
+        </button>
+        <button mat-raised-button class="buttons-actions" (click)="onMaintenance()" *ngIf="machine.status !== 'maintenance'">
+          <mat-icon>build_circle</mat-icon>
+          Programar Mantenimiento
+        </button>
+        <!-- <button mat-button [color]="machine.status === 'active' ? 'warn' : 'primary'">
+          <mat-icon>{{ machine.status === 'active' ? 'pause' : 'play_arrow' }}</mat-icon>
+          {{ machine.status === 'active' ? 'Pausar' : 'Activar' }}
+        </button> -->
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <!-- Mensaje cuando no hay resultados -->
+  <div class="no-results"
+    *ngIf="displayedMachines.length === 0 && (searchTerm || statusFilter || criticalityFilter || locationFilter)">
+    <mat-icon>search_off</mat-icon>
+    <h3>No se encontraron máquinas</h3>
+    <p>No hay máquinas que coincidan con los filtros aplicados.</p>
+    <button mat-raised-button class="buttons-actions" (click)="clearFilters()">
+      <!-- <mat-icon>refresh</mat-icon> -->
+      Limpiar filtros
+    </button>
+  </div>
+
+  <!-- Paginación -->
+  <div class="pagination-container" *ngIf="displayedMachines.length > 0">
+    <mat-paginator [length]="totalItems" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
+      [pageIndex]="currentPage" (page)="onPageChange($event)" showFirstLastButtons
+      aria-label="Seleccionar página de máquinas">
+    </mat-paginator>
+  </div>
+
+  <!-- Información de paginación -->
+  <div class="pagination-info" *ngIf="displayedMachines.length > 0">
+    <p>
+      Mostrando {{ (currentPage * pageSize) + 1 }} - {{ Math.min((currentPage + 1) * pageSize, totalItems) }}
+      de {{ totalItems }} máquinas
+    </p>
+  </div>
+</div>

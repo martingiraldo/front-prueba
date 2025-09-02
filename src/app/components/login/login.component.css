@@ -1,0 +1,444 @@
+/* Contenedor principal */
+.login-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.login-image {
+  flex: 1;
+  background: #E1B002;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+
+.login-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  opacity: 0.3;
+}
+
+.image-overlay {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  padding: 2rem;
+  max-width: 500px;
+}
+
+.brand-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.brand-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 3rem;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+.brand-features {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.feature mat-icon {
+  font-size: 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.feature span {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Columna derecha - Formulario */
+.login-form {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 400px;
+  min-width: 300px;
+  background: white;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  border: 1px solid rgba(0,0,0,0.05);
+  margin: 1rem;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.form-header h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+}
+
+.form-header p {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+.login-form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-field {
+  width: 100%;
+}
+
+.form-field mat-form-field {
+  width: 100%;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.8rem 0;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.remember-me {
+  font-size: 0.85rem;
+}
+
+.forgot-password {
+  color: #3498db;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+.login-button {
+  width: 100%;
+  height: 45px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  margin-top: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.login-button mat-spinner {
+  margin-right: 0.5rem;
+}
+
+.demo-credentials {
+  margin-top: 1.2rem;
+  padding: 0.8rem;
+  background: #e8f5e8;
+  border-radius: 10px;
+  border-left: 4px solid #27ae60;
+}
+
+.demo-title {
+  font-weight: 600;
+  color: #27ae60;
+  margin-bottom: 0.3rem;
+  font-size: 0.8rem;
+}
+
+.demo-text {
+  color: #2c3e50;
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.register-link {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.register-link:hover {
+  text-decoration: underline;
+}
+
+/* Responsive design mejorado */
+@media (max-width: 1024px) {
+  .form-container {
+    padding: 1.5rem;
+    max-width: 350px;
+  }
+  
+  .form-header h2 {
+    font-size: 1.6rem;
+  }
+  
+  .brand-title {
+    font-size: 2rem;
+  }
+  
+  .brand-subtitle {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+  
+  .login-image {
+    flex: none;
+    height: 250px;
+    min-height: 200px;
+  }
+  
+  .login-form {
+    flex: 1;
+    padding: 1rem;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  
+  .form-container {
+    max-width: 100%;
+    min-width: auto;
+    margin: 0.5rem;
+    padding: 1.5rem;
+  }
+  
+  .brand-title {
+    font-size: 1.6rem;
+  }
+  
+  .brand-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .brand-features {
+    gap: 0.8rem;
+  }
+  
+  .feature {
+    padding: 0.6rem;
+  }
+  
+  .feature span {
+    font-size: 0.9rem;
+  }
+  
+  .form-header h2 {
+    font-size: 1.4rem;
+  }
+  
+  .form-header p {
+    font-size: 0.85rem;
+  }
+  
+  .login-form-content {
+    gap: 1rem;
+  }
+  
+  .form-options {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .login-button {
+    height: 40px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-image {
+    height: 200px;
+  }
+  
+  .form-container {
+    padding: 1.2rem;
+    margin: 0.3rem;
+  }
+  
+  .brand-title {
+    font-size: 1.4rem;
+  }
+  
+  .brand-subtitle {
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  
+  .brand-features {
+    gap: 0.6rem;
+  }
+  
+  .feature {
+    padding: 0.5rem;
+  }
+  
+  .feature span {
+    font-size: 0.8rem;
+  }
+  
+  .form-header h2 {
+    font-size: 1.3rem;
+  }
+  
+  .form-header p {
+    font-size: 0.8rem;
+  }
+  
+  .login-form-content {
+    gap: 0.8rem;
+  }
+  
+  .login-button {
+    height: 38px;
+    font-size: 0.85rem;
+  }
+  
+  .demo-credentials {
+    padding: 0.6rem;
+  }
+  
+  .demo-title {
+    font-size: 0.75rem;
+  }
+  
+  .demo-text {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .form-container {
+    padding: 1rem;
+    margin: 0.2rem;
+  }
+  
+  .brand-title {
+    font-size: 1.2rem;
+  }
+  
+  .form-header h2 {
+    font-size: 1.2rem;
+  }
+  
+  .login-button {
+    height: 35px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-container {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Efectos hover */
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+.feature:hover {
+  transform: translateX(5px);
+  transition: transform 0.3s ease;
+}
+
+/* Estilos para campos de formulario */
+.mat-form-field-appearance-outline .mat-form-field-outline {
+  border-radius: 10px;
+}
+
+.mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+  color: #3498db;
+}
+
+/* Estilos para el checkbox */
+.mat-checkbox-checked .mat-checkbox-background {
+  background-color: #3498db;
+}
+
+/* Estilos para el spinner */
+.mat-progress-spinner circle {
+  stroke: white;
+}
+
+/* Asegurar que el contenido no se desborde */
+* {
+  box-sizing: border-box;
+}
+
+/* Mejorar la legibilidad en pantallas pequeñas */
+@media (max-width: 768px) {
+  .mat-form-field {
+    font-size: 16px; /* Evita zoom en iOS */
+  }
+  
+  input[type="text"], 
+  input[type="password"] {
+    font-size: 16px;
+  }
+}
